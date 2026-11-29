@@ -1,9 +1,6 @@
 from pathlib import Path
-import re
-
 root = Path(__file__).resolve().parent
 source = (root / 'Sources/GlassPlatter/GlassPlatterView.swift').read_text()
-original = (root.parent / '27TabBar-source/tools/stage.py').read_text()
 assert 'public final class GlassPlatterView: UIView' in source
 assert '.systemChromeMaterialLight' in source
 assert 'dark ? 0.76 : 0.22' in source
