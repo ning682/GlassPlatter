@@ -1,6 +1,6 @@
 # GlassPlatter
 
-A glass-only UIKit view extracted from the hosted platter in 27TabBar 0.2.50 (`ning682/27TabBar`, commit `7927c3c566f979fc8a33e4cfabfb50810c6d3ee9`). It has no tabs, icons, selection capsule, touch handling, hooks, or Metal renderer. It preserves the current hosted bar's fixed light `systemChromeMaterialLight` blur, independent light/dark tint, anti-aliased rim and subtle rasterized shadow. This is a live blur, not a static image. The 27TabBar project is not modified.
+A glass-only UIKit view extracted from the hosted platter in 27TabBar 0.2.50 (`ning682/27TabBar`, commit `7927c3c566f979fc8a33e4cfabfb50810c6d3ee9`). It has no tabs, icons, selection capsule, touch handling, hooks, or Metal renderer. It preserves the current hosted bar's fixed light `systemChromeMaterialLight` blur, anti-aliased rim and subtle rasterized shadow. This is a live blur, not a static image. The 27TabBar project is not modified.
 
 ## Use
 

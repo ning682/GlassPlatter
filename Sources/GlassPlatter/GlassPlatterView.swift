@@ -42,7 +42,7 @@ public final class GlassPlatterView: UIView {
             layer.addSublayer(edge)
         }
         edgeGlowLayer.compositingFilter = "plusL"
-        applyAppearance(animated: false)
+        applyAppearance()
     }
 
     public override func layoutSubviews() {
@@ -61,26 +61,11 @@ public final class GlassPlatterView: UIView {
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
         if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            applyAppearance(animated: previousTraitCollection != nil)
+            applyAppearance()
         }
     }
 
-    private func applyAppearance(animated: Bool) {
-        let dark = traitCollection.userInterfaceStyle == .dark
-        let reduce = UIAccessibility.isReduceTransparencyEnabled
-        let color = UIColor(white: dark ? 0.04 : 1, alpha: reduce ? 1 : (dark ? 0.76 : 0.22)).cgColor
-        let target = platter.contentView.layer
-        let previous = target.presentation()?.backgroundColor ?? target.backgroundColor
-        target.removeAnimation(forKey: "platterColor")
-        target.backgroundColor = color
-        if animated, let previous, !UIAccessibility.isReduceMotionEnabled {
-            let transition = CABasicAnimation(keyPath: "backgroundColor")
-            transition.fromValue = previous
-            transition.toValue = color
-            transition.duration = 0.15
-            transition.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-            target.add(transition, forKey: "platterColor")
-        }
+    private func applyAppearance() {
         edgeKey = nil
         setNeedsLayout()
     }

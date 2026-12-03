@@ -3,8 +3,8 @@ root = Path(__file__).resolve().parent
 source = (root / 'Sources/GlassPlatter/GlassPlatterView.swift').read_text()
 assert 'public final class GlassPlatterView: UIView' in source
 assert '.systemChromeMaterialLight' in source
-assert 'dark ? 0.76 : 0.22' in source
-assert 'dark ? 0.04 : 1' in source
+assert 'platter.contentView.layer' not in source
+assert 'platterColor' not in source
 assert 'sigma: CGFloat = 2.8' in source
 assert 'offset: CGFloat = 8.03' in source
 assert 'opacity: 0.012' in source
